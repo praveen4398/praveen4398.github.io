@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Fixed Editorial Architecture · 2 Curated Themes
+   Light Mode: Botanical Editorial (Alabaster, Forest Moss & Terracotta)
+   Dark Mode:  Espresso Archive (Obsidian Umber, Linen Ivory & Saffron Amber)
+   ========================================================================== */
+
+:root {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-card: 16px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  --border-w: 1px;
+  --max-w: 1200px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Light Mode — Botanical Editorial */
+[data-theme="botanical"] {
+  color-scheme: light;
+  --bg: #f6f3ec;
+  --bg-elev: #fffdf8;
+  --bg-soft: #ebe6da;
+  --ink: #163026;
+  --ink-muted: #496055;
+  --ink-faint: #66796f;
+  --accent: #c4512d;
+  --accent-ink: #fffaf5;
+  --accent-soft: #f4e1d8;
+  --accent-2: #245742;
+  --line: #d6d1c3;
+  --line-strong: #b7b09e;
+  --shadow-soft: 0 22px 46px -28px rgba(22, 48, 38, 0.24);
+  --bar-easy: #2c7a56;
+  --bar-med: #c97a16;
+  --bar-hard: #c44032;
+
+  /* Portrait backdrop tokens (harmonized with Botanical Light) */
+  --portrait-bg: radial-gradient(circle at 52% 32%, #dfe4d7 0%, #f1ece0 65%, #eae4d6 100%);
+  --portrait-frame-offset: #c4512d;
+  --portrait-glow: rgba(36, 87, 66, 0.14);
+
+  /* Ambient background cursor glow (warm sunlit terracotta + sage) */
+  --bg-glow-1: rgba(196, 81, 45, 0.13);
+  --bg-glow-2: rgba(36, 87, 66, 0.08);
+}
+
+/* Dark Mode — Espresso Archive */
+[data-theme="espresso"] {
+  color-scheme: dark;
+  --bg: #171311;
+  --bg-elev: #211b18;
+  --bg-soft: #2c2420;
+  --ink: #f3ebe2;
+  --ink-muted: #c4b4a6;
+  --ink-faint: #98877a;
+  --accent: #e89b4c;
+  --accent-ink: #1a120d;
+  --accent-soft: rgba(232, 155, 76, 0.16);
+  --accent-2: #c98f73;
+  --line: #362d28;
+  --line-strong: #56473f;
+  --shadow-soft: 0 26px 56px -26px rgba(0, 0, 0, 0.72);
+  --bar-easy: #6ec295;
+  --bar-med: #e89b4c;
+  --bar-hard: #e26d5a;
+
+  /* Portrait backdrop tokens (harmonized with Espresso Dark) */
+  --portrait-bg: radial-gradient(circle at 52% 30%, #4d3522 0%, #241b16 58%, #171311 100%);
+  --portrait-frame-offset: #e89b4c;
+  --portrait-glow: rgba(232, 155, 76, 0.18);
+
+  /* Ambient background cursor glow (warm burnished amber + copper lamp) */
+  --bg-glow-1: rgba(232, 155, 76, 0.18);
+  --bg-glow-2: rgba(201, 143, 115, 0.09);
+}
+
+/* Seamless Light/Dark Portrait Crossfade */
+.portrait-img-light {
+  opacity: 1;
+}
+
+.portrait-img-dark {
+  opacity: 0;
+}
+
+[data-theme="espresso"] .portrait-img-light {
+  opacity: 0;
+}
+
+[data-theme="espresso"] .portrait-img-dark {
+  opacity: 1;
+}

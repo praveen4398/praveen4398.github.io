@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="botanical">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praveen Chowdary Simhadri — AI &amp; Backend Portfolio</title>
+  <meta name="description" content="Portfolio of Praveen Chowdary Simhadri — B.Tech CSE (DS & AI) student building multi-agent AI systems, FastAPI backends, and full-stack applications.">
+
+  <!-- Favicon & Social Link Preview (Open Graph / Twitter) -->
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <meta name="theme-color" content="#163026">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://praveen4398.github.io/">
+  <meta property="og:title" content="Praveen Chowdary Simhadri — AI &amp; Backend Portfolio">
+  <meta property="og:description" content="B.Tech CSE (DS &amp; AI) student building multi-agent AI systems, applied NLP pipelines, and clean FastAPI backends.">
+  <meta property="og:image" content="https://praveen4398.github.io/assets/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Praveen Chowdary Simhadri — AI &amp; Backend Portfolio">
+  <meta name="twitter:description" content="Multi-Agent AI, Applied NLP, and FastAPI Backend Engineering. Explore StockShield, MedChat GenAI, VEDUKA, and more.">
+  <meta name="twitter:image" content="https://praveen4398.github.io/assets/og-preview.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Scroll Progress Rail -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient Cursor-Tracking Background Glow -->
+  <div class="bg-glow" id="bgGlow" aria-hidden="true"></div>
+
+  <!-- Clean Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Praveen Chowdary Simhadri Home">
+        <span class="brand-avatar" aria-hidden="true">
+          <img class="portrait-img portrait-img-light" src="assets/portrait-light.jpg" alt="">
+          <img class="portrait-img portrait-img-dark" src="assets/portrait-dark.jpg" alt="">
+        </span>
+        <span class="brand-text">Praveen Simhadri</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about" data-nav-link>About</a>
+        <a href="#projects" data-nav-link>Projects</a>
+        <a href="#coding" data-nav-link>Coding &amp; Stack</a>
+        <a href="#journey" data-nav-link>Journey</a>
+        <a href="#contact" data-nav-link>Contact</a>
+      </nav>
+
+      <button type="button" class="mode-toggle" id="themeToggleBtn" aria-label="Switch between Botanical Light and Espresso Dark theme">
+        <span id="themeToggleIcon" aria-hidden="true"></span>
+        <span id="themeToggleLabel">Dark</span>
+        <span class="kbd-hint" aria-hidden="true">T</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Portfolio Canvas (Fixed Editorial Layout) -->
+  <main id="top" class="page-container">
+    <!-- Hero Section with Theme-Matched Portrait -->
+    <section class="section section-first" aria-label="Introduction">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow hero-anim" style="--delay:0ms">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="heroEyebrow"></span>
+          </div>
+
+          <h1 class="hero-title hero-anim" style="--delay:80ms">
+            Praveen Chowdary <span class="accent-word">Simhadri</span>
+          </h1>
+
+          <p class="hero-bio hero-anim" style="--delay:150ms" id="heroBio"></p>
+
+          <div class="hero-actions hero-anim" style="--delay:220ms">
+            <a href="#projects" class="btn btn-primary">Explore Projects ↓</a>
+            <a href="assets/Praveen-Simhadri-Resume.pdf" download="Praveen-Simhadri-Resume.pdf" class="btn btn-secondary">Resume ↓</a>
+            <button type="button" class="btn btn-ghost" id="heroCopyEmailBtn">Copy Email</button>
+          </div>
+
+          <div class="hero-metrics hero-anim" style="--delay:300ms" id="heroMetrics" aria-label="Live profile metrics"></div>
+        </div>
+
+        <!-- Framed Portrait tailored for Light (Botanical) & Dark (Espresso) -->
+        <aside class="hero-anim" style="--delay:180ms" aria-label="Portrait of Praveen Chowdary Simhadri">
+          <div class="portrait-stage" id="portraitStage">
+            <div class="portrait-offset" aria-hidden="true"></div>
+            <div class="portrait-frame">
+              <img class="portrait-img portrait-img-light" src="assets/portrait-light.jpg" alt="Portrait of Praveen Chowdary Simhadri in warm botanical daylight" loading="eager">
+              <img class="portrait-img portrait-img-dark" src="assets/portrait-dark.jpg" alt="Portrait of Praveen Chowdary Simhadri in warm espresso studio light" loading="eager">
+              <div class="portrait-caption">
+                <span><span class="portrait-caption-dot" aria-hidden="true"></span>Open for Internships</span>
+                <span>BMU ’27</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="portrait-quick-links" id="heroLinks"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="section reveal" aria-labelledby="aboutTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 — About Me</div>
+          <h2 class="section-title" id="aboutTitle">Curious Builder, Clean Systems</h2>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-narrative">
+          <div id="aboutParagraphs"></div>
+          <dl class="about-facts" id="aboutFacts"></dl>
+        </div>
+
+        <div class="about-pillars" id="aboutPillars"></div>
+      </div>
+    </section>
+
+    <!-- Equal-Size Projects Grid (Modal Detail View) -->
+    <section id="projects" class="section reveal" aria-labelledby="projectsTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 — Projects</div>
+          <h2 class="section-title" id="projectsTitle">Things I’ve Built</h2>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by category" id="projectFilters">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; Agents</button>
+          <button type="button" class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
+          <button type="button" class="filter-btn" data-filter="mobile" role="tab" aria-selected="false">Mobile</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
+    </section>
+
+    <!-- Coding Profiles & Skills -->
+    <section id="coding" class="section reveal" aria-labelledby="codingTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 — Coding &amp; Stack</div>
+          <h2 class="section-title" id="codingTitle">Problem Solving &amp; Tools</h2>
+        </div>
+        <p class="section-subtitle">
+          Live-synced stats from LeetCode and GitHub paired with the technologies used across internships and projects.
+        </p>
+      </div>
+
+      <div class="bento-two">
+        <div class="card" id="leetcodeCard"></div>
+        <div class="side-stack">
+          <div class="card" id="githubCard"></div>
+          <div class="card" id="codeforcesCard"></div>
+        </div>
+      </div>
+
+      <div class="skills-ledger" id="skillsLedger" aria-label="Technical skills matrix"></div>
+    </section>
+
+    <!-- Experience, Education & Recognition -->
+    <section id="journey" class="section reveal" aria-labelledby="journeyTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">04 — Journey</div>
+          <h2 class="section-title" id="journeyTitle">Experience, Education &amp; Recognition</h2>
+        </div>
+      </div>
+
+      <div class="journey-grid">
+        <div>
+          <h3 class="ledger-heading">Internship &amp; Training</h3>
+          <div id="experienceList"></div>
+        </div>
+        <div>
+          <h3 class="ledger-heading">Education</h3>
+          <div id="educationList"></div>
+        </div>
+      </div>
+
+      <div class="achievements-grid" id="achievementsGrid"></div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section reveal" aria-labelledby="contactTitle">
+      <div class="contact-panel">
+        <div>
+          <div class="section-kicker">05 — Get In Touch</div>
+          <h2 class="contact-title" id="contactTitle">Let’s build something thoughtful.</h2>
+          <p class="contact-sub">
+            Open to AI Engineering, Backend (FastAPI / Python), and Full-Stack internships or 2027 graduate opportunities.
+          </p>
+          <div class="hero-actions" style="margin-bottom:0;">
+            <a id="contactMailBtn" href="mailto:praveenchowdary.simhadri.23cse@bmu.edu.in" class="btn btn-primary">Send Email ↗</a>
+            <a href="assets/Praveen-Simhadri-Resume.pdf" download="Praveen-Simhadri-Resume.pdf" class="btn btn-secondary">Download Resume ↓</a>
+            <button type="button" class="btn btn-ghost" id="contactCopyEmailBtn">Copy Email</button>
+          </div>
+        </div>
+
+        <div class="contact-links" id="contactLinks"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Colophon -->
+  <footer class="colophon">
+    <span>© <span id="year">2026</span> Praveen Chowdary Simhadri</span>
+    <span>Theme: <strong id="colophonTheme">Botanical Editorial</strong> · Light / Dark (press <strong>T</strong>)</span>
+  </footer>
+
+  <!-- Editorial Project Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-head">
+      <div>
+        <div class="modal-kicker" id="modalKicker"></div>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-subtitle" id="modalSubtitle"></div>
+      </div>
+      <button type="button" class="icon-close" id="closeModalBtn" aria-label="Close project details">×</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-gallery" id="modalGallery" hidden></div>
+
+      <p class="modal-summary" id="modalSummary"></p>
+
+      <div class="modal-block">
+        <div class="expand-label">Key Highlights</div>
+        <ul class="modal-list" id="modalHighlights"></ul>
+      </div>
+
+      <div class="modal-block">
+        <div class="expand-label">Tech Stack</div>
+        <div class="tag-row" id="modalTech" style="margin-bottom:0;"></div>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <div class="modal-nav">
+        <button type="button" class="mini-link" id="modalPrevBtn" aria-label="Previous project">← Prev</button>
+        <button type="button" class="mini-link" id="modalNextBtn" aria-label="Next project">Next →</button>
+      </div>
+      <div class="modal-ctas" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-size screenshot preview" aria-hidden="true">
+    <button type="button" class="icon-close lightbox-close" id="closeLightboxBtn" aria-label="Close full-size view">×</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
