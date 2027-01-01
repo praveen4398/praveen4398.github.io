@@ -435,7 +435,7 @@ body.has-bg-glow .bg-glow {
 /* Clean Inline Hero Metrics Strip */
 .hero-metrics {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.9rem;
   padding-top: 1.5rem;
   border-top: var(--border-w) solid var(--line);
@@ -1910,7 +1910,11 @@ body.has-bg-glow .bg-glow {
     display: none;
   }
 
-  .hero-metrics,
+  .hero-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
   .about-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;

@@ -115,14 +115,6 @@
         label: "Projects",
         live: false,
         note: "Backend, AI, Android"
-      },
-      {
-        id: "mCgpa",
-        value: parseFloat(p.cgpa),
-        decimals: 2,
-        label: "B.Tech CGPA",
-        live: false,
-        note: p.cgpaNote
       }
     ];
 
