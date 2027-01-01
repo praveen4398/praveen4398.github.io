@@ -1002,6 +1002,10 @@ body.has-bg-glow .bg-glow {
   gap: 0.7rem;
 }
 
+.modal-gallery[hidden] {
+  display: none;
+}
+
 .gallery-stage {
   position: relative;
   border-radius: 10px;
