@@ -341,13 +341,17 @@
 
     let bodyHtml = "";
     if (state.activeMediaTab === "demo" && project.demoUrl) {
+      const driveFallback = project.demoDriveUrl || "";
       bodyHtml = `
         <div class="embed-frame-wrap">
-          <iframe src="${project.demoUrl}" title="${project.title} demo video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+          <video controls playsinline preload="metadata" aria-label="${project.title} demo video">
+            <source src="${project.demoUrl}" type="video/mp4">
+            Your browser does not support inline video playback.
+          </video>
         </div>
         <div class="gallery-bar">
-          <span>Inline demo video</span>
-          <a class="embed-fallback-link" href="${project.demoUrl.replace("/preview", "/view")}" target="_blank" rel="noopener noreferrer">Open in Drive ↗</a>
+          <span>Demo video</span>
+          ${driveFallback ? `<a class="embed-fallback-link" href="${driveFallback}" target="_blank" rel="noopener noreferrer">Open in Drive ↗</a>` : ""}
         </div>`;
     } else if (shots.length) {
       const isMobile = project.mediaLayout === "mobile";
@@ -465,7 +469,10 @@
     modalBackdrop.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
-    // Unmount embedded iframes so audio/video stops immediately
+    // Pause and unmount embedded media so audio/video stops immediately
+    modalGallery.querySelectorAll("video").forEach((v) => {
+      try { v.pause(); } catch {}
+    });
     modalGallery.innerHTML = "";
     modalGallery.hidden = true;
   }
