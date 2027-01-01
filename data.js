@@ -108,7 +108,6 @@ window.PORTFOLIO_DATA = {
       summary: "A tool that reads medical lab report PDFs and images via OCR, checks parameter ranges, and lets users ask questions against a fine-tuned Phi-2 model.",
       tech: ["Python", "OCR", "Microsoft Phi-2", "FAISS", "Streamlit", "SQLite", "QLoRA"],
       liveUrl: null,
-      demoUrl: "https://drive.google.com/file/d/16Q4Uu1d1C11ZmmfqgmgSYuMpAUBMrlpB/preview",
       playbookUrl: "https://drive.google.com/file/d/1TZEK3OQdHi0Yu6iZOqD2fy6MBWss9KPr/preview",
       repoUrl: "https://github.com/praveen4398/MedChat_GenAI",
       highlights: [
@@ -133,6 +132,7 @@ window.PORTFOLIO_DATA = {
       summary: "A Python data pipeline that collects and processes 100K+ Reddit posts via the Reddit API for trend and sentiment analysis stored in MongoDB.",
       tech: ["Python", "Reddit API", "MongoDB", "NLP"],
       liveUrl: null,
+      demoUrl: "https://drive.google.com/file/d/11iuWEYtN6c9rP0YWUJuw0Ot9L0ZVjvdj/preview",
       repoUrl: "https://github.com/praveen4398/Reddit_API",
       highlights: [
         "Pulled and cleaned over 100,000 Reddit posts using the Reddit API in a repeatable Python pipeline.",
@@ -179,6 +179,7 @@ window.PORTFOLIO_DATA = {
       summary: "An OCR-based label reader that extracts ingredient text from cosmetic product photos and groups entries into safe, caution, or harmful categories.",
       tech: ["Python", "OCR", "NLP", "Classification"],
       liveUrl: null,
+      demoUrl: "https://drive.google.com/file/d/16Q4Uu1d1C11ZmmfqgmgSYuMpAUBMrlpB/preview",
       repoUrl: "https://github.com/praveen4398/cosmetic_ingredient",
       highlights: [
         "Used OCR preprocessing to pull ingredient lists directly from scanned product labels.",
