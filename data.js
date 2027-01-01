@@ -193,9 +193,9 @@ window.PORTFOLIO_DATA = {
   leetcode: {
     username: "WeZwNuGTwW",
     displayName: "Praveen Simhadri",
-    solved: 176,
+    solved: 177,
     total: 4157,
-    easy: { solved: 94, total: 983 },
+    easy: { solved: 95, total: 983 },
     medium: { solved: 77, total: 2168 },
     hard: { solved: 5, total: 1006 },
     activeDays: 76,

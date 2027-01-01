@@ -629,16 +629,16 @@
       // Silently keep verified cached snapshot
     }
 
-    // 2. LeetCode public stats proxies (try primary then fallback)
+    // 2. LeetCode public stats API (fast Vercel edge primary + Render backup)
     const lcEndpoints = [
-      `https://alfa-leetcode-api.onrender.com/${data.leetcode.username}/solved`,
-      `https://leetcode-stats-api.herokuapp.com/${data.leetcode.username}`
+      `https://leetcode-api-faisalshohag.vercel.app/${data.leetcode.username}`,
+      `https://alfa-leetcode-api.onrender.com/${data.leetcode.username}/solved`
     ];
 
     for (const url of lcEndpoints) {
       try {
-        const res = await fetchWithTimeout(url, 4200);
-        const solved = res.solvedProblem ?? res.totalSolved;
+        const res = await fetchWithTimeout(url, 6500);
+        const solved = res.totalSolved ?? res.solvedProblem;
         const easy = res.easySolved;
         const medium = res.mediumSolved;
         const hard = res.hardSolved;
