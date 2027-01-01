@@ -732,20 +732,14 @@
     el("contactCopyEmailBtn").addEventListener("click", copyEmail);
   }
 
-  /* ---------- Scroll Progress, Active Nav & Reveal ---------- */
+  /* ---------- Active Nav & Scroll Reveal ---------- */
   function setupScrollEffects() {
-    const bar = el("scrollProgress");
     const navLinks = Array.from(document.querySelectorAll("[data-nav-link]"));
     const sections = navLinks
       .map((a) => document.querySelector(a.getAttribute("href")))
       .filter(Boolean);
 
     const updateScroll = () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
-      bar.style.transform = `scaleX(${progress.toFixed(4)})`;
-
       // Highlight active section in header nav
       let activeId = "";
       for (const sec of sections) {
