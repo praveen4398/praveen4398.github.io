@@ -47,9 +47,9 @@
 
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#about" data-nav-link>About</a>
+        <a href="#experience" data-nav-link>Experience</a>
         <a href="#projects" data-nav-link>Projects</a>
-        <a href="#coding" data-nav-link>Coding &amp; Stack</a>
-        <a href="#journey" data-nav-link>Journey</a>
+        <a href="#coding" data-nav-link>Skills</a>
         <a href="#contact" data-nav-link>Contact</a>
       </nav>
 
@@ -81,9 +81,9 @@
           <p class="hero-bio hero-anim" style="--delay:170ms" id="heroBio"></p>
 
           <div class="hero-focus hero-anim" style="--delay:210ms" aria-label="Core focus areas">
-            <span class="focus-chip">Backend Development</span>
-            <span class="focus-chip">Applied AI</span>
-            <span class="focus-chip">Software Engineering</span>
+            <span class="focus-chip">Backend Engineering</span>
+            <span class="focus-chip">Python &amp; FastAPI</span>
+            <span class="focus-chip">AI &amp; Machine Learning</span>
           </div>
 
           <div class="hero-actions hero-anim" style="--delay:250ms">
@@ -123,28 +123,36 @@
         </div>
       </div>
 
-      <div class="about-grid">
-        <div class="about-narrative">
-          <div id="aboutParagraphs"></div>
-          <dl class="about-facts" id="aboutFacts"></dl>
-        </div>
-
-        <div class="about-pillars" id="aboutPillars"></div>
+      <div class="about-grid about-simple">
+        <div class="about-narrative" id="aboutParagraphs"></div>
+        <dl class="about-facts-card" id="aboutFacts"></dl>
       </div>
+    </section>
+
+    <!-- Dedicated Internship / Experience Section -->
+    <section id="experience" class="section reveal" aria-labelledby="experienceTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 — Experience</div>
+          <h2 class="section-title" id="experienceTitle">Internship</h2>
+        </div>
+      </div>
+
+      <div id="experienceList"></div>
     </section>
 
     <!-- Equal-Size Projects Grid (Modal Detail View) -->
     <section id="projects" class="section reveal" aria-labelledby="projectsTitle">
       <div class="section-head">
         <div>
-          <div class="section-kicker">02 — Projects</div>
+          <div class="section-kicker">03 — Projects</div>
           <h2 class="section-title" id="projectsTitle">Projects</h2>
         </div>
         <div class="filter-bar" role="tablist" aria-label="Filter projects by category" id="projectFilters">
           <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
           <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; Agents</button>
-          <button type="button" class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
-          <button type="button" class="filter-btn" data-filter="mobile" role="tab" aria-selected="false">Mobile</button>
+          <button type="button" class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Backend / Data</button>
+          <button type="button" class="filter-btn" data-filter="mobile" role="tab" aria-selected="false">Android</button>
         </div>
       </div>
 
@@ -155,12 +163,9 @@
     <section id="coding" class="section reveal" aria-labelledby="codingTitle">
       <div class="section-head">
         <div>
-          <div class="section-kicker">03 — Coding &amp; Stack</div>
-          <h2 class="section-title" id="codingTitle">Problem Solving &amp; Tools</h2>
+          <div class="section-kicker">04 — Skills &amp; Coding</div>
+          <h2 class="section-title" id="codingTitle">Skills &amp; Problem Solving</h2>
         </div>
-        <p class="section-subtitle">
-          Live-synced stats from LeetCode and GitHub paired with the technologies used across internships and projects.
-        </p>
       </div>
 
       <div class="bento-two bento-coding">
@@ -171,26 +176,16 @@
       <div class="skills-ledger" id="skillsLedger" aria-label="Technical skills matrix"></div>
     </section>
 
-    <!-- Experience, Education & Recognition -->
+    <!-- Education & Achievements -->
     <section id="journey" class="section reveal" aria-labelledby="journeyTitle">
       <div class="section-head">
         <div>
-          <div class="section-kicker">04 — Journey</div>
-          <h2 class="section-title" id="journeyTitle">Experience, Education &amp; Recognition</h2>
+          <div class="section-kicker">05 — Education</div>
+          <h2 class="section-title" id="journeyTitle">Education &amp; Recognition</h2>
         </div>
       </div>
 
-      <div class="journey-grid">
-        <div>
-          <h3 class="ledger-heading">Internship &amp; Training</h3>
-          <div id="experienceList"></div>
-        </div>
-        <div>
-          <h3 class="ledger-heading">Education</h3>
-          <div id="educationList"></div>
-        </div>
-      </div>
-
+      <div id="educationList" class="edu-band"></div>
       <div class="achievements-grid" id="achievementsGrid"></div>
     </section>
 
@@ -198,10 +193,10 @@
     <section id="contact" class="section reveal" aria-labelledby="contactTitle">
       <div class="contact-panel">
         <div>
-          <div class="section-kicker">05 — Contact</div>
+          <div class="section-kicker">06 — Contact</div>
           <h2 class="contact-title" id="contactTitle">Get in Touch</h2>
           <p class="contact-sub">
-            Open to backend engineering, applied AI, and software engineering internships or 2027 graduate roles.
+            Available for internships and 2027 graduate roles in backend engineering, applied AI, and software development.
           </p>
           <div class="hero-actions" style="margin-bottom:0;">
             <a id="contactMailBtn" href="mailto:praveenchowdary.simhadri.23cse@bmu.edu.in" class="btn btn-primary">Send Email ↗</a>
@@ -217,8 +212,12 @@
 
   <!-- Colophon -->
   <footer class="colophon">
-    <span>© <span id="year">2026</span> Praveen Chowdary Simhadri</span>
-    <span>Theme: <strong id="colophonTheme">Espresso Archive</strong> · Light / Dark (press <strong>T</strong>)</span>
+    <span>© <span id="year">2027</span> Praveen Chowdary Simhadri · Class of 2027</span>
+    <span class="footer-links">
+      <a href="https://github.com/praveen4398" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/praveen-chowdary-simhadri-2005b4293/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:praveenchowdary.simhadri.23cse@bmu.edu.in">Email</a>
+    </span>
   </footer>
 
   <!-- Editorial Project Detail Modal -->
@@ -236,15 +235,18 @@
     <div class="modal-body">
       <div class="modal-gallery" id="modalGallery" hidden></div>
 
-      <p class="modal-summary" id="modalSummary"></p>
+      <div class="modal-block">
+        <div class="expand-label">What it does</div>
+        <p class="modal-summary" id="modalSummary"></p>
+      </div>
 
       <div class="modal-block">
-        <div class="expand-label">Key Highlights</div>
+        <div class="expand-label">What I worked on</div>
         <ul class="modal-list" id="modalHighlights"></ul>
       </div>
 
       <div class="modal-block">
-        <div class="expand-label">Tech Stack</div>
+        <div class="expand-label">Technologies</div>
         <div class="tag-row" id="modalTech" style="margin-bottom:0;"></div>
       </div>
     </div>

@@ -71,7 +71,8 @@
     const themeObj = data.themes.find((t) => t.id === state.theme);
     el("themeToggleIcon").innerHTML = isDark ? SUN_ICON : MOON_ICON;
     el("themeToggleLabel").textContent = isDark ? "Light" : "Dark";
-    el("colophonTheme").textContent = themeObj.name;
+    const colTheme = el("colophonTheme");
+    if (colTheme) colTheme.textContent = themeObj.name;
 
     if (announce) showToast(`${themeObj.name} (${isDark ? "Dark" : "Light"})`);
   }
@@ -165,15 +166,24 @@
       </div>`
       )
       .join("");
+  }
 
-    el("aboutPillars").innerHTML = data.about.pillars
+  /* ---------- Dedicated Experience Section ---------- */
+  function renderExperience() {
+    el("experienceList").innerHTML = data.experience
       .map(
-        (pl) => `
-      <article class="pillar-card">
-        <span class="pillar-num">${pl.num}</span>
-        <div>
-          <h3 class="pillar-title">${pl.title}</h3>
-          <p class="pillar-desc">${pl.desc}</p>
+        (ex) => `
+      <article class="exp-card">
+        <div class="exp-head">
+          <h3 class="exp-role">${ex.role}</h3>
+          <span class="ledger-period">${ex.period}</span>
+        </div>
+        <div class="exp-org">${ex.org}</div>
+        <ul class="exp-points">
+          ${ex.points.map((pt) => `<li>${pt}</li>`).join("")}
+        </ul>
+        <div class="tag-row" style="margin-bottom:0;">
+          ${ex.tech.map((t) => `<span class="tag">${t}</span>`).join("")}
         </div>
       </article>`
       )
@@ -577,33 +587,17 @@
     }
   }
 
-  /* ---------- Journey ---------- */
+  /* ---------- Education & Recognition ---------- */
   function renderJourney() {
-    el("experienceList").innerHTML = data.experience
-      .map(
-        (ex) => `
-      <div class="ledger-item">
-        <div class="ledger-top">
-          <h4 class="ledger-title">${ex.role}</h4>
-          <span class="ledger-period">${ex.period}</span>
-        </div>
-        <div class="ledger-org">${ex.org}</div>
-        <ul class="ledger-points">
-          ${ex.points.map((pt) => `<li>${pt}</li>`).join("")}
-        </ul>
-      </div>`
-      )
-      .join("");
-
     el("educationList").innerHTML = data.education
       .map(
         (ed) => `
-      <div class="ledger-item">
-        <div class="ledger-top">
-          <h4 class="ledger-title">${ed.degree}</h4>
-          <span class="score-badge">${ed.score}</span>
+      <div class="edu-card">
+        <div>
+          <h3 class="ledger-title" style="margin-bottom:0.2rem;">${ed.degree}</h3>
+          <div class="ledger-org" style="margin-bottom:0;">${ed.institution} · <span class="ledger-period">${ed.period}</span></div>
         </div>
-        <div class="ledger-org">${ed.institution} · <span class="ledger-period">${ed.period}</span></div>
+        <span class="score-badge">${ed.score}</span>
       </div>`
       )
       .join("");
@@ -813,6 +807,7 @@
   el("year").textContent = new Date().getFullYear();
   renderHero(true);
   renderAbout();
+  renderExperience();
   renderProjects();
   setupFilters();
   renderCodingSection();

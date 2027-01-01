@@ -604,7 +604,105 @@ body.has-bg-glow .bg-glow {
   transform: translateY(-1px);
 }
 
-/* ---------- About Me ---------- */
+/* About Simple Spread */
+.about-simple {
+  grid-template-columns: minmax(0, 1.32fr) minmax(260px, 0.68fr);
+  align-items: start;
+}
+
+.about-facts-card {
+  margin: 0;
+  background: var(--bg-elev);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 1.35rem 1.45rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.about-facts-card dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.16rem;
+}
+
+.about-facts-card dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Dedicated Experience Card */
+.exp-card {
+  background: var(--bg-elev);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 1.65rem 1.75rem;
+}
+
+.exp-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 0.35rem;
+}
+
+.exp-role {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.exp-org {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.95rem;
+}
+
+.exp-points {
+  margin: 0 0 1.15rem;
+  padding-left: 1.2rem;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+  line-height: 1.62;
+  display: grid;
+  gap: 0.45rem;
+}
+
+/* Education Band */
+.edu-band {
+  margin-bottom: 1.4rem;
+}
+
+.edu-card {
+  background: var(--bg-elev);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 1.35rem 1.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
@@ -1723,6 +1821,7 @@ body.has-bg-glow .bg-glow {
 @media (max-width: 1020px) {
   .hero-grid,
   .about-grid,
+  .about-simple,
   .bento-two,
   .journey-grid,
   .contact-panel {
