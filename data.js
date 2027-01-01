@@ -35,10 +35,10 @@ window.PORTFOLIO_DATA = {
       "Outside academics, I practice DSA, explore new tools, and focus on building projects that I can genuinely explain and stand behind."
     ],
     facts: [
-      { key: "University", value: "BML Munjal University" },
-      { key: "Degree", value: "B.Tech CSE (DS & AI) · 2023–2027" },
-      { key: "CGPA", value: "7.08" },
-      { key: "Focus", value: "Backend, Applied AI & SWE" }
+      { key: "Location", value: "India" },
+      { key: "Primary Stack", value: "Python, FastAPI, Java, SQL" },
+      { key: "Looking For", value: "Internships & 2027 Roles" },
+      { key: "Interests", value: "Backend, Applied AI & DSA" }
     ]
   },
 
