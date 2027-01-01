@@ -108,6 +108,8 @@ window.PORTFOLIO_DATA = {
       summary: "A tool that reads medical lab report PDFs and images via OCR, checks parameter ranges, and lets users ask questions against a fine-tuned Phi-2 model.",
       tech: ["Python", "OCR", "Microsoft Phi-2", "FAISS", "Streamlit", "SQLite", "QLoRA"],
       liveUrl: null,
+      demoUrl: "https://drive.google.com/file/d/16Q4Uu1d1C11ZmmfqgmgSYuMpAUBMrlpB/preview",
+      playbookUrl: "https://drive.google.com/file/d/1TZEK3OQdHi0Yu6iZOqD2fy6MBWss9KPr/preview",
       repoUrl: "https://github.com/praveen4398/MedChat_GenAI",
       highlights: [
         "Built the PDF/image upload and OCR extraction flow to parse lab parameters into tables with verification notices for low-confidence values.",

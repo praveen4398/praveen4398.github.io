@@ -227,6 +227,7 @@
             <span class="read-more-link">Read more <span aria-hidden="true">→</span></span>
             <div class="card-action-links">
               ${p.liveUrl ? `<a class="mini-link" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" data-stop-modal>Live ↗</a>` : ""}
+              ${p.demoUrl ? `<a class="mini-link" href="${p.demoUrl}" target="_blank" rel="noopener noreferrer" data-stop-modal>Demo ↗</a>` : ""}
               ${p.repoUrl ? `<a class="mini-link" href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" data-stop-modal>GitHub ↗</a>` : ""}
             </div>
           </div>
@@ -384,6 +385,12 @@
     const actions = [];
     if (p.liveUrl) {
       actions.push(`<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live App ↗</a>`);
+    }
+    if (p.demoUrl) {
+      actions.push(`<a href="${p.demoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Demo Video ↗</a>`);
+    }
+    if (p.playbookUrl) {
+      actions.push(`<a href="${p.playbookUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Playbook ↗</a>`);
     }
     if (p.repoUrl) {
       actions.push(`<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Repo ↗</a>`);
