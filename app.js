@@ -23,6 +23,7 @@
     filter: "all",
     activeProjectId: null,
     activeShotIdx: 0,
+    activeMediaTab: "shots",
     lightboxOpen: false,
     githubLive: false,
     leetcodeLive: false
@@ -209,6 +210,7 @@
           <div class="project-card-top">
             <span class="project-index">${p.index}</span>
             <span class="project-badge-row">
+              ${p.demoUrl ? `<span class="shot-pill">Demo</span>` : ""}
               ${p.screenshots?.length ? `<span class="shot-pill">${p.screenshots.length} UI shots</span>` : ""}
               <span class="project-cat-badge">${p.categoryLabel}</span>
             </span>
@@ -227,7 +229,7 @@
             <span class="read-more-link">Read more <span aria-hidden="true">→</span></span>
             <div class="card-action-links">
               ${p.liveUrl ? `<a class="mini-link" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" data-stop-modal>Live ↗</a>` : ""}
-              ${p.demoUrl ? `<a class="mini-link" href="${p.demoUrl}" target="_blank" rel="noopener noreferrer" data-stop-modal>Demo ↗</a>` : ""}
+              ${p.demoUrl ? `<button type="button" class="mini-link" data-open-demo="${p.id}" data-stop-modal>Watch Demo</button>` : ""}
               ${p.repoUrl ? `<a class="mini-link" href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" data-stop-modal>GitHub ↗</a>` : ""}
             </div>
           </div>
@@ -247,6 +249,13 @@
           e.preventDefault();
           openModal(id);
         }
+      });
+    });
+
+    el("projectsGrid").querySelectorAll("[data-open-demo]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openModal(btn.getAttribute("data-open-demo"), "demo");
       });
     });
   }
@@ -308,42 +317,91 @@
 
   function renderModalGallery(project) {
     const shots = project.screenshots || [];
-    if (!shots.length) {
+    const tabs = [];
+    if (shots.length) tabs.push({ id: "shots", label: `Screenshots (${shots.length})` });
+    if (project.demoUrl) tabs.push({ id: "demo", label: "Demo Video" });
+    if (project.playbookUrl) tabs.push({ id: "playbook", label: "Playbook" });
+
+    if (!tabs.length) {
       modalGallery.hidden = true;
       modalGallery.innerHTML = "";
       return;
     }
 
+    if (!tabs.some((t) => t.id === state.activeMediaTab)) {
+      state.activeMediaTab = tabs[0].id;
+    }
+
     modalGallery.hidden = false;
-    const isMobile = project.mediaLayout === "mobile";
-    const idx = Math.max(0, Math.min(state.activeShotIdx, shots.length - 1));
-    state.activeShotIdx = idx;
-    const current = shots[idx];
 
-    modalGallery.innerHTML = `
-      <div class="gallery-stage ${isMobile ? "is-mobile" : ""}">
-        <img src="${current.src}" alt="${project.title} — ${current.caption}" id="galleryMainImg" title="Click to view full size">
-        ${shots.length > 1 ? `
-          <button type="button" class="gallery-arrow prev" id="galleryPrevBtn" aria-label="Previous screenshot">‹</button>
-          <button type="button" class="gallery-arrow next" id="galleryNextBtn" aria-label="Next screenshot">›</button>
-        ` : ""}
-      </div>
-      <div class="gallery-bar">
-        <span>${current.caption}</span>
-        <span>${idx + 1} / ${shots.length} · click image to zoom</span>
-      </div>
-      ${shots.length > 1 ? `
-        <div class="gallery-thumbs">
-          ${shots.map((s, i) => `
-            <button type="button" class="gallery-thumb ${isMobile ? "is-mobile" : ""} ${i === idx ? "is-active" : ""}" data-shot-idx="${i}" aria-label="Show screenshot ${i + 1}: ${s.caption}">
-              <img src="${s.src}" alt="" loading="lazy">
-            </button>
-          `).join("")}
+    const tabsHtml = tabs.length > 1
+      ? `<div class="media-tabs" role="tablist" aria-label="Project media">
+          ${tabs.map((t) => `<button type="button" class="media-tab ${t.id === state.activeMediaTab ? "is-active" : ""}" data-media-tab="${t.id}" role="tab" aria-selected="${t.id === state.activeMediaTab}">${t.label}</button>`).join("")}
+        </div>`
+      : "";
+
+    let bodyHtml = "";
+    if (state.activeMediaTab === "demo" && project.demoUrl) {
+      bodyHtml = `
+        <div class="embed-frame-wrap">
+          <iframe src="${project.demoUrl}" title="${project.title} demo video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
         </div>
-      ` : ""}
-    `;
+        <div class="gallery-bar">
+          <span>Inline demo video</span>
+          <a class="embed-fallback-link" href="${project.demoUrl.replace("/preview", "/view")}" target="_blank" rel="noopener noreferrer">Open in Drive ↗</a>
+        </div>`;
+    } else if (state.activeMediaTab === "playbook" && project.playbookUrl) {
+      bodyHtml = `
+        <div class="embed-frame-wrap is-doc">
+          <iframe src="${project.playbookUrl}" title="${project.title} playbook" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="gallery-bar">
+          <span>Project playbook</span>
+          <a class="embed-fallback-link" href="${project.playbookUrl.replace("/preview", "/view")}" target="_blank" rel="noopener noreferrer">Open in Drive ↗</a>
+        </div>`;
+    } else if (shots.length) {
+      const isMobile = project.mediaLayout === "mobile";
+      const idx = Math.max(0, Math.min(state.activeShotIdx, shots.length - 1));
+      state.activeShotIdx = idx;
+      const current = shots[idx];
 
-    el("galleryMainImg").addEventListener("click", () => openLightbox(current.src, `${project.title} — ${current.caption}`));
+      bodyHtml = `
+        <div class="gallery-stage ${isMobile ? "is-mobile" : ""}">
+          <img src="${current.src}" alt="${project.title} — ${current.caption}" id="galleryMainImg" title="Click to view full size">
+          ${shots.length > 1 ? `
+            <button type="button" class="gallery-arrow prev" id="galleryPrevBtn" aria-label="Previous screenshot">‹</button>
+            <button type="button" class="gallery-arrow next" id="galleryNextBtn" aria-label="Next screenshot">›</button>
+          ` : ""}
+        </div>
+        <div class="gallery-bar">
+          <span>${current.caption}</span>
+          <span>${idx + 1} / ${shots.length} · click image to zoom</span>
+        </div>
+        ${shots.length > 1 ? `
+          <div class="gallery-thumbs">
+            ${shots.map((s, i) => `
+              <button type="button" class="gallery-thumb ${isMobile ? "is-mobile" : ""} ${i === idx ? "is-active" : ""}" data-shot-idx="${i}" aria-label="Show screenshot ${i + 1}: ${s.caption}">
+                <img src="${s.src}" alt="" loading="lazy">
+              </button>
+            `).join("")}
+          </div>
+        ` : ""}`;
+    }
+
+    modalGallery.innerHTML = tabsHtml + bodyHtml;
+
+    modalGallery.querySelectorAll("[data-media-tab]").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        state.activeMediaTab = tabBtn.getAttribute("data-media-tab");
+        renderModalGallery(project);
+      });
+    });
+
+    const mainImg = el("galleryMainImg");
+    if (mainImg) {
+      const current = shots[state.activeShotIdx];
+      mainImg.addEventListener("click", () => openLightbox(current.src, `${project.title} — ${current.caption}`));
+    }
 
     const prevBtn = el("galleryPrevBtn");
     const nextBtn = el("galleryNextBtn");
@@ -367,11 +425,12 @@
     });
   }
 
-  function openModal(projectId) {
+  function openModal(projectId, preferredTab = null) {
     const p = data.projects.find((x) => x.id === projectId);
     if (!p) return;
     state.activeProjectId = p.id;
     state.activeShotIdx = 0;
+    state.activeMediaTab = preferredTab || (p.screenshots?.length ? "shots" : p.demoUrl ? "demo" : "playbook");
 
     el("modalKicker").textContent = `${p.index} — ${p.categoryLabel} · ${p.period}`;
     el("modalTitle").textContent = p.title;
@@ -387,15 +446,32 @@
       actions.push(`<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live App ↗</a>`);
     }
     if (p.demoUrl) {
-      actions.push(`<a href="${p.demoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Demo Video ↗</a>`);
+      actions.push(`<button type="button" class="btn btn-primary" id="modalDemoBtn">Play Demo</button>`);
     }
     if (p.playbookUrl) {
-      actions.push(`<a href="${p.playbookUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Playbook ↗</a>`);
+      actions.push(`<button type="button" class="btn btn-secondary" id="modalPlaybookBtn">View Playbook</button>`);
     }
     if (p.repoUrl) {
       actions.push(`<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Repo ↗</a>`);
     }
     el("modalActions").innerHTML = actions.join("");
+
+    const demoBtn = el("modalDemoBtn");
+    if (demoBtn) {
+      demoBtn.addEventListener("click", () => {
+        state.activeMediaTab = "demo";
+        renderModalGallery(p);
+        modalGallery.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+    const playbookBtn = el("modalPlaybookBtn");
+    if (playbookBtn) {
+      playbookBtn.addEventListener("click", () => {
+        state.activeMediaTab = "playbook";
+        renderModalGallery(p);
+        modalGallery.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
 
     modal.classList.add("is-open");
     modalBackdrop.classList.add("is-open");
@@ -410,6 +486,9 @@
     modalBackdrop.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    // Unmount embedded iframes so audio/video stops immediately
+    modalGallery.innerHTML = "";
+    modalGallery.hidden = true;
   }
 
   function stepModal(delta) {
