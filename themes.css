@@ -2,18 +2,20 @@
    Fixed Editorial Architecture · 2 Curated Themes
    Light Mode: Botanical Editorial (Alabaster, Forest Moss & Terracotta)
    Dark Mode:  Espresso Archive (Obsidian Umber, Linen Ivory & Saffron Amber)
+   Typography: Manrope (Headings) + Inter (Body) + JetBrains Mono (Metadata)
    ========================================================================== */
 
 :root {
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --radius-card: 16px;
-  --radius-sm: 10px;
+  --radius-card: 10px;
+  --radius-sm: 6px;
+  --radius-btn: 8px;
   --radius-pill: 999px;
   --border-w: 1px;
-  --max-w: 1200px;
+  --max-w: 1180px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -32,7 +34,7 @@
   --accent-2: #245742;
   --line: #d6d1c3;
   --line-strong: #b7b09e;
-  --shadow-soft: 0 22px 46px -28px rgba(22, 48, 38, 0.24);
+  --shadow-soft: 0 12px 28px -20px rgba(22, 48, 38, 0.18);
   --bar-easy: #2c7a56;
   --bar-med: #c97a16;
   --bar-hard: #c44032;
@@ -40,11 +42,11 @@
   /* Portrait backdrop tokens (harmonized with Botanical Light) */
   --portrait-bg: radial-gradient(circle at 52% 32%, #dfe4d7 0%, #f1ece0 65%, #eae4d6 100%);
   --portrait-frame-offset: #c4512d;
-  --portrait-glow: rgba(36, 87, 66, 0.14);
+  --portrait-glow: rgba(36, 87, 66, 0.1);
 
-  /* Ambient background cursor glow (warm sunlit terracotta + sage) */
-  --bg-glow-1: rgba(196, 81, 45, 0.13);
-  --bg-glow-2: rgba(36, 87, 66, 0.08);
+  /* Ambient background cursor glow (subtle warm tint) */
+  --bg-glow-1: rgba(196, 81, 45, 0.09);
+  --bg-glow-2: rgba(36, 87, 66, 0.05);
 }
 
 /* Dark Mode — Espresso Archive */
@@ -58,11 +60,11 @@
   --ink-faint: #98877a;
   --accent: #e89b4c;
   --accent-ink: #1a120d;
-  --accent-soft: rgba(232, 155, 76, 0.16);
+  --accent-soft: rgba(232, 155, 76, 0.14);
   --accent-2: #c98f73;
   --line: #362d28;
   --line-strong: #56473f;
-  --shadow-soft: 0 26px 56px -26px rgba(0, 0, 0, 0.72);
+  --shadow-soft: 0 16px 36px -22px rgba(0, 0, 0, 0.56);
   --bar-easy: #6ec295;
   --bar-med: #e89b4c;
   --bar-hard: #e26d5a;
@@ -70,11 +72,11 @@
   /* Portrait backdrop tokens (harmonized with Espresso Dark) */
   --portrait-bg: radial-gradient(circle at 52% 30%, #4d3522 0%, #241b16 58%, #171311 100%);
   --portrait-frame-offset: #e89b4c;
-  --portrait-glow: rgba(232, 155, 76, 0.18);
+  --portrait-glow: rgba(232, 155, 76, 0.12);
 
-  /* Ambient background cursor glow (warm burnished amber + copper lamp) */
-  --bg-glow-1: rgba(232, 155, 76, 0.18);
-  --bg-glow-2: rgba(201, 143, 115, 0.09);
+  /* Ambient background cursor glow (subtle warm amber) */
+  --bg-glow-1: rgba(232, 155, 76, 0.12);
+  --bg-glow-2: rgba(201, 143, 115, 0.06);
 }
 
 /* Seamless Light/Dark Portrait Crossfade */

@@ -22,7 +22,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="themes.css">
   <link rel="stylesheet" href="styles.css">
@@ -72,15 +72,23 @@
             <span id="heroEyebrow"></span>
           </div>
 
-          <h1 class="hero-title hero-anim" style="--delay:80ms">
+          <h1 class="hero-title hero-anim" style="--delay:70ms">
             Praveen Chowdary <span class="accent-word">Simhadri</span>
           </h1>
 
-          <p class="hero-bio hero-anim" style="--delay:150ms" id="heroBio"></p>
+          <p class="hero-tagline hero-anim" style="--delay:120ms" id="heroTagline"></p>
 
-          <div class="hero-actions hero-anim" style="--delay:220ms">
-            <a href="#projects" class="btn btn-primary">Explore Projects ↓</a>
-            <a href="assets/Praveen-Simhadri-Resume.pdf" download="Praveen-Simhadri-Resume.pdf" class="btn btn-secondary">Resume ↓</a>
+          <p class="hero-bio hero-anim" style="--delay:170ms" id="heroBio"></p>
+
+          <div class="hero-focus hero-anim" style="--delay:210ms" aria-label="Core focus areas">
+            <span class="focus-chip">Backend Development</span>
+            <span class="focus-chip">Applied AI</span>
+            <span class="focus-chip">Software Engineering</span>
+          </div>
+
+          <div class="hero-actions hero-anim" style="--delay:250ms">
+            <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+            <a href="assets/Praveen-Simhadri-Resume.pdf" download="Praveen-Simhadri-Resume.pdf" class="btn btn-secondary">Download Resume ↓</a>
             <button type="button" class="btn btn-ghost" id="heroCopyEmailBtn">Copy Email</button>
           </div>
 
@@ -110,8 +118,8 @@
     <section id="about" class="section reveal" aria-labelledby="aboutTitle">
       <div class="section-head">
         <div>
-          <div class="section-kicker">01 — About Me</div>
-          <h2 class="section-title" id="aboutTitle">Curious Builder, Clean Systems</h2>
+          <div class="section-kicker">01 — About</div>
+          <h2 class="section-title" id="aboutTitle">About Me</h2>
         </div>
       </div>
 
@@ -130,7 +138,7 @@
       <div class="section-head">
         <div>
           <div class="section-kicker">02 — Projects</div>
-          <h2 class="section-title" id="projectsTitle">Things I’ve Built</h2>
+          <h2 class="section-title" id="projectsTitle">Projects</h2>
         </div>
         <div class="filter-bar" role="tablist" aria-label="Filter projects by category" id="projectFilters">
           <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
@@ -155,12 +163,9 @@
         </p>
       </div>
 
-      <div class="bento-two">
+      <div class="bento-two bento-coding">
         <div class="card" id="leetcodeCard"></div>
-        <div class="side-stack">
-          <div class="card" id="githubCard"></div>
-          <div class="card" id="codeforcesCard"></div>
-        </div>
+        <div class="card" id="githubCard"></div>
       </div>
 
       <div class="skills-ledger" id="skillsLedger" aria-label="Technical skills matrix"></div>
@@ -193,10 +198,10 @@
     <section id="contact" class="section reveal" aria-labelledby="contactTitle">
       <div class="contact-panel">
         <div>
-          <div class="section-kicker">05 — Get In Touch</div>
-          <h2 class="contact-title" id="contactTitle">Let’s build something thoughtful.</h2>
+          <div class="section-kicker">05 — Contact</div>
+          <h2 class="contact-title" id="contactTitle">Get in Touch</h2>
           <p class="contact-sub">
-            Open to AI Engineering, Backend (FastAPI / Python), and Full-Stack internships or 2027 graduate opportunities.
+            Open to backend engineering, applied AI, and software engineering internships or 2027 graduate roles.
           </p>
           <div class="hero-actions" style="margin-bottom:0;">
             <a id="contactMailBtn" href="mailto:praveenchowdary.simhadri.23cse@bmu.edu.in" class="btn btn-primary">Send Email ↗</a>

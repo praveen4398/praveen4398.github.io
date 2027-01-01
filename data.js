@@ -1,15 +1,15 @@
 /* ==========================================================================
    Praveen Chowdary Simhadri — Portfolio Data
-   Verified baseline snapshot. GitHub & LeetCode auto-refresh live on load
-   (with silent fallback to these verified figures if offline/rate-limited).
+   Verified baseline snapshot. GitHub & LeetCode auto-refresh live on load.
    ========================================================================== */
 
 window.PORTFOLIO_DATA = {
   profile: {
     name: "Praveen Chowdary Simhadri",
     shortName: "Praveen Simhadri",
-    eyebrow: "B.Tech CSE · AI & Data Science · Class of 2027",
-    bio: "Computer Science student at BML Munjal University focused on multi-agent AI, applied NLP, and FastAPI backends — building practical systems from idea to working deployment.",
+    eyebrow: "B.TECH CSE · DATA SCIENCE & AI · CLASS OF 2027",
+    tagline: "Building intelligent systems and reliable backend applications.",
+    bio: "Computer Science undergraduate interested in backend engineering, applied AI, and building practical software solutions using Python, FastAPI, Java, and modern web tooling.",
     location: "India",
     email: "praveenchowdary.simhadri.23cse@bmu.edu.in",
     github: "https://github.com/praveen4398",
@@ -30,30 +30,30 @@ window.PORTFOLIO_DATA = {
 
   about: {
     paragraphs: [
-      "I’m a Computer Science & Engineering undergraduate specializing in Data Science & Artificial Intelligence at BML Munjal University (2023–2027). I enjoy turning ambiguous real-world problems into dependable, well-structured software — especially where multi-agent AI, applied NLP, and clean FastAPI backends meet.",
-      "Outside coursework, I sharpen problem-solving skills through regular DSA practice on LeetCode and competitive programming, explore fine-tuning small open models like Microsoft Phi-2, and enjoy collaborating on fast-paced builds like Hack BMU 6.0 and my backend internship at Swecha Telangana."
+      "I’m a Computer Science student at BML Munjal University, specializing in Data Science and Artificial Intelligence (2023–2027). I enjoy developing backend applications, working with APIs, and exploring how AI can solve practical problems.",
+      "I’ve worked on projects involving FastAPI, NLP, multi-agent systems, and Android development, and interned as a backend developer at Swecha Telangana. I’m continuously improving my programming, problem-solving, and software engineering fundamentals."
     ],
     facts: [
       { key: "University", value: "BML Munjal University" },
       { key: "Degree", value: "B.Tech CSE (DS & AI) · 2023–2027" },
       { key: "Current CGPA", value: "7.08" },
-      { key: "Focus Areas", value: "Multi-Agent AI, NLP, FastAPI" }
+      { key: "Focus", value: "Backend, Applied AI & SWE" }
     ],
     pillars: [
       {
         num: "01",
-        title: "Applied AI & Agents",
-        desc: "Designing multi-agent workflows (Google ADK, CrewAI), OCR + RAG pipelines (FAISS), and efficient fine-tuning (QLoRA)."
+        title: "Backend Engineering",
+        desc: "Designing structured REST APIs with FastAPI, request validation, error handling, and SQL/NoSQL databases."
       },
       {
         num: "02",
-        title: "Backend Engineering",
-        desc: "Building validated REST APIs with FastAPI, SQLite/MySQL/MongoDB storage, structured error handling, and clean deployment."
+        title: "Applied AI & NLP",
+        desc: "Building multi-agent pipelines (Google ADK, CrewAI), OCR + FAISS search, and fine-tuning small models like Phi-2."
       },
       {
         num: "03",
-        title: "Algorithmic Thinking",
-        desc: "Practicing data structures, algorithms, and SQL regularly in Java and Python to write fast, maintainable code."
+        title: "Software Fundamentals",
+        desc: "Consistent practice in DSA, OOP, DBMS, and SQL using Java and Python for clean, maintainable code."
       }
     ]
   },
@@ -82,14 +82,14 @@ window.PORTFOLIO_DATA = {
       period: "Aug 2026 – Nov 2026",
       category: "ai",
       categoryLabel: "AI & Agents",
-      summary: "Multi-agent stock intelligence system for Indian NSE equities built on Google ADK, CrewAI, and a shared Blackboard Architecture, deployed live with FastAPI and SQLite.",
+      summary: "Multi-agent stock analysis system for Indian NSE equities using Google ADK, CrewAI, and a shared Blackboard state, with a FastAPI backend, SQLite storage, and live Render deployment.",
       tech: ["Python", "FastAPI", "Google ADK", "CrewAI", "SQLite", "JavaScript", "Yahoo Finance", "Render"],
       liveUrl: "https://stockshield-ucs1.onrender.com/#home",
       repoUrl: "https://github.com/praveen4398/StockShield3",
       highlights: [
-        "Coordinates 6 specialized AI agents (Technical Analysis, News & Sentiment, Risk Assessment, Forecasting, Scenario Simulation, and Gemini LLM-as-a-Judge) over a shared Blackboard state.",
-        "Computes SMA/EMA/MACD/RSI-14 indicators, cited financial sentiment, 0–100 composite risk scores, ARIMA/ETS/LightGBM forecasts, and 1,000+ Monte Carlo stress tests.",
-        "Includes saved result history in SQLite and the interactive GENI assistant deployed live on Render."
+        "Coordinates 6 specialized agents (Technical Analysis, News & Sentiment, Risk Assessment, Forecasting, Scenario Simulation, and Gemini Judge) over a shared Blackboard state.",
+        "Computes SMA/EMA/MACD/RSI-14 indicators, cited news sentiment, 0–100 composite risk scores, ARIMA/ETS/LightGBM forecasts, and 1,000+ Monte Carlo stress tests.",
+        "Persists analysis history in SQLite behind FastAPI endpoints with the GENI Q&A assistant, deployed live on Render."
       ],
       mediaLayout: "desktop",
       screenshots: [
@@ -107,14 +107,14 @@ window.PORTFOLIO_DATA = {
       period: "Jan 2026 – May 2026",
       category: "ai",
       categoryLabel: "AI & Agents",
-      summary: "GenAI-based medical report analyzer extracting lab parameters via PDF/OCR pipelines, indexing records with FAISS semantic search, and fine-tuning Microsoft Phi-2 on MedQuAD.",
+      summary: "Document analysis app that extracts structured lab parameters from PDF/image reports using OCR, indexes entries with FAISS semantic search, and pairs a fine-tuned Microsoft Phi-2 model.",
       tech: ["Python", "OCR", "Microsoft Phi-2", "FAISS", "Streamlit", "SQLite", "QLoRA"],
       liveUrl: null,
       repoUrl: "https://github.com/praveen4398/MedChat_GenAI",
       highlights: [
-        "Built end-to-end PDF and OCR document ingestion to extract structured medical parameters from lab reports.",
-        "Implemented FAISS-based vector semantic search paired with SQLite persistence for reliable querying.",
-        "Fine-tuned Microsoft Phi-2 on MedQuAD using QLoRA to power readable explanations in Streamlit."
+        "Built PDF/image ingestion and OCR extraction to parse medical parameters into structured tables with range checks and verification notices.",
+        "Implemented FAISS semantic search and SQLite storage for fast local lookup of extracted report data.",
+        "Fine-tuned Microsoft Phi-2 on MedQuAD with QLoRA and integrated both chat and report analysis inside Streamlit."
       ],
       mediaLayout: "desktop",
       screenshots: [
@@ -123,54 +123,37 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      id: "safe-ai",
-      index: "03",
-      title: "Safe AI",
-      subtitle: "Cosmetic Ingredient Risk Predictor",
-      period: "2025 – 2026",
-      category: "ai",
-      categoryLabel: "AI & Agents",
-      summary: "OCR-driven label scanner that reads cosmetic product ingredients and classifies each entry as safe, caution, or harmful with AI-generated health explanations.",
-      tech: ["Python", "OCR", "NLP", "Classification"],
-      liveUrl: null,
-      repoUrl: "https://github.com/praveen4398/cosmetic_ingredient",
-      highlights: [
-        "Extracts ingredient lists straight from product label scans using optical character recognition.",
-        "Classifies each ingredient into clear safe, caution, and harmful tiers paired with readable explanations."
-      ]
-    },
-    {
       id: "reddit-crawler",
-      index: "04",
+      index: "03",
       title: "Reddit Sentiment Crawler",
-      subtitle: "Reddit API · Large-Scale NLP Pipeline",
+      subtitle: "Reddit API · NLP Data Pipeline",
       period: "2025",
       category: "fullstack",
-      categoryLabel: "Full-Stack",
-      summary: "Automated NLP pipeline using the Reddit API to pull and process 100K+ Reddit posts for longitudinal trend and sentiment analysis stored in MongoDB.",
+      categoryLabel: "Backend / Data",
+      summary: "Data ingestion and NLP pipeline using the Reddit API to collect, process, and analyze 100K+ Reddit posts for trend and sentiment tracking stored in MongoDB.",
       tech: ["Python", "Reddit API", "MongoDB", "NLP"],
       liveUrl: null,
       repoUrl: "https://github.com/praveen4398/Reddit_API",
       highlights: [
-        "Ingests, cleans, and processes over 100,000 Reddit posts via the Reddit API into structured MongoDB collections.",
-        "Surfaces community trend shifts and sentiment breakdowns at scale."
+        "Ingests and processes over 100,000 Reddit posts via the Reddit API through a structured Python pipeline.",
+        "Stores cleaned records and sentiment outputs in MongoDB for trend querying and analysis."
       ]
     },
     {
       id: "veduka",
-      index: "05",
+      index: "04",
       title: "VEDUKA",
-      subtitle: "Android Application",
+      subtitle: "Android Event Booking App",
       period: "2025",
       category: "mobile",
-      categoryLabel: "Mobile",
-      summary: "Java-based Android application featuring an animated splash screen and swipeable onboarding focused on clean UI and smooth transitions.",
+      categoryLabel: "Android",
+      summary: "Native Java Android application for event planning and booking featuring an animated splash screen, swipeable onboarding, category browsing, and separate User and Organizer flows.",
       tech: ["Java", "Android", "XML UI"],
       liveUrl: null,
       repoUrl: "https://github.com/praveen4398/Veduka",
       highlights: [
-        "Crafted a custom animated splash sequence and swipeable onboarding flow.",
-        "Prioritizes fluid mobile navigation, minimal visual clutter, and clean Java architecture."
+        "Implemented animated splash sequence, swipeable onboarding, and role selection for Users and Organizers.",
+        "Built event category discovery, planner booking details, schedule/price selection, and an organizer dashboard with calendar view."
       ],
       mediaLayout: "mobile",
       screenshots: [
@@ -184,10 +167,27 @@ window.PORTFOLIO_DATA = {
         { src: "assets/projects/veduka/08-profile.jpg", caption: "Organizer Profile & Overview" },
         { src: "assets/projects/veduka/09-dashboard.jpg", caption: "Calendar & Earnings Dashboard" }
       ]
+    },
+    {
+      id: "safe-ai",
+      index: "05",
+      title: "Safe AI",
+      subtitle: "Cosmetic Ingredient Text Classifier",
+      period: "2025 – 2026",
+      category: "ai",
+      categoryLabel: "AI & Agents",
+      summary: "OCR-based label reader that extracts cosmetic ingredient lists and groups entries into safe, caution, or harmful categories with readable plain-language summaries.",
+      tech: ["Python", "OCR", "NLP", "Classification"],
+      liveUrl: null,
+      repoUrl: "https://github.com/praveen4398/cosmetic_ingredient",
+      highlights: [
+        "Reads ingredient lists directly from product label images using OCR preprocessing.",
+        "Maps extracted ingredients into structured risk tiers accompanied by concise explanatory notes."
+      ]
     }
   ],
 
-  /* Verified baseline snapshot — refreshed live via public APIs when reachable */
+  /* Verified baseline snapshot — LeetCode & GitHub sync live when reachable */
   leetcode: {
     username: "WeZwNuGTwW",
     displayName: "Praveen Simhadri",
@@ -219,23 +219,15 @@ window.PORTFOLIO_DATA = {
     username: "praveen4398",
     publicRepos: 16,
     contributions: 62,
-    followers: 1,
-    pinned: ["StockShield3", "MedChat_GenAI", "cosmetic_ingredient", "Reddit_API", "Veduka"]
-  },
-
-  codeforces: {
-    handle: "praveen169",
-    rating: 657,
-    maxRating: 657,
-    rank: "Newbie"
+    pinned: ["StockShield3", "MedChat_GenAI", "Reddit_API", "Veduka", "cosmetic_ingredient"]
   },
 
   skills: [
-    { group: "Languages", items: ["Python", "Java", "SQL", "JavaScript", "TypeScript"] },
-    { group: "AI & Frameworks", items: ["Google ADK", "CrewAI", "FastAPI", "Streamlit", "Pandas", "FAISS", "Microsoft Phi-2 (QLoRA)", "OCR"] },
-    { group: "Web & Data", items: ["HTML", "CSS", "REST APIs", "JSON", "SQLite", "MySQL", "MongoDB"] },
-    { group: "Tools & Cloud", items: ["GitHub", "Docker", "Render", "VS Code", "MATLAB Simulink"] },
-    { group: "Core CS", items: ["DSA", "OOP", "DBMS", "Machine Learning", "Software Engineering"] }
+    { group: "Languages", items: ["Java", "Python", "SQL", "JavaScript"] },
+    { group: "Backend", items: ["FastAPI", "REST APIs", "JSON"] },
+    { group: "Databases", items: ["MySQL", "MongoDB", "SQLite"] },
+    { group: "AI & ML", items: ["NLP", "FAISS", "CrewAI", "Google ADK", "OCR", "Microsoft Phi-2 (QLoRA)"] },
+    { group: "Tools", items: ["Git", "GitHub", "Docker", "Render", "VS Code"] }
   ],
 
   experience: [
@@ -244,8 +236,9 @@ window.PORTFOLIO_DATA = {
       org: "Swecha Telangana",
       period: "Jun 2025 – Jul 2025",
       points: [
-        "Developed RESTful APIs using FastAPI for the Swecha Corpus backend, enabling reliable communication between frontend and backend services.",
-        "Implemented structured API workflows with request handling, data validation, and error management for consistent data processing."
+        "Developed RESTful APIs using FastAPI for the Swecha Corpus backend, supporting communication between frontend and backend components.",
+        "Implemented structured API workflows with request handling, data validation, and error management for consistent data processing.",
+        "Built an OTP-based login flow inside the Streamlit admin dashboard connected to the FastAPI backend."
       ]
     }
   ],
@@ -276,7 +269,7 @@ window.PORTFOLIO_DATA = {
       tag: "Hackathon",
       title: "Hack BMU 6.0 Participant",
       org: "BML Munjal University",
-      detail: "Collaborated in a team sprint to design and build innovative technical solutions."
+      detail: "Collaborated in a team sprint to design and build technical solutions."
     }
   ]
 };

@@ -25,8 +25,7 @@
     activeShotIdx: 0,
     lightboxOpen: false,
     githubLive: false,
-    leetcodeLive: false,
-    codeforcesLive: false
+    leetcodeLive: false
   };
 
   const el = (id) => document.getElementById(id);
@@ -87,6 +86,7 @@
     const lc = data.leetcode;
     const gh = data.github;
     el("heroEyebrow").textContent = p.eyebrow;
+    el("heroTagline").textContent = p.tagline;
     el("heroBio").textContent = p.bio;
 
     const metrics = [
@@ -104,15 +104,15 @@
         decimals: 0,
         label: "GitHub Repos",
         live: state.githubLive,
-        note: state.githubLive ? `${gh.followers} followers · live` : `${gh.contributions} contributions`
+        note: `${gh.contributions} contributions · 1 yr`
       },
       {
         id: "mProjects",
         value: data.projects.length,
         decimals: 0,
-        label: "Projects Built",
+        label: "Projects",
         live: false,
-        note: "AI, Full-Stack, Mobile"
+        note: "Backend, AI, Android"
       },
       {
         id: "mCgpa",
@@ -236,11 +236,6 @@
           e.preventDefault();
           openModal(id);
         }
-      });
-      card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
       });
     });
   }
@@ -425,13 +420,13 @@
     el("leetcodeCard").innerHTML = `
       <div class="card-head">
         <div>
-          <h3 class="card-title">LeetCode Profile</h3>
+          <h3 class="card-title">LeetCode</h3>
           <div class="card-kicker">
             <span>@${lc.username} · ${lc.badge}</span>
             ${state.leetcodeLive ? `<span class="live-pip" title="Synced live"></span>` : ""}
           </div>
         </div>
-        <a href="${data.profile.leetcode}" target="_blank" rel="noopener noreferrer" class="mini-link">View ↗</a>
+        <a href="${data.profile.leetcode}" target="_blank" rel="noopener noreferrer" class="mini-link">Profile ↗</a>
       </div>
 
       <div class="lc-body">
@@ -443,7 +438,7 @@
           </svg>
           <div class="lc-ring-center">
             <span class="lc-ring-num" id="lcRingNum">${lc.solved}</span>
-            <span class="lc-ring-sub">/ ${lc.total}</span>
+            <span class="lc-ring-sub">solved</span>
           </div>
         </div>
 
@@ -471,22 +466,17 @@
 
       <div class="lc-stats-strip">
         <div>
-          <div class="lc-mini-val">${lc.contestRating}</div>
-          <div class="lc-mini-key">Rating (${lc.contestsAttended} contests)</div>
+          <div class="lc-mini-val">Java ${lc.languages[0].count}</div>
+          <div class="lc-mini-key">Primary language</div>
+        </div>
+        <div>
+          <div class="lc-mini-val">SQL ${lc.languages[1].count}</div>
+          <div class="lc-mini-key">MySQL problems</div>
         </div>
         <div>
           <div class="lc-mini-val">${lc.activeDays} days</div>
-          <div class="lc-mini-key">Active · ${lc.submissions} subs</div>
+          <div class="lc-mini-key">${lc.submissions} submissions</div>
         </div>
-        <div>
-          <div class="lc-mini-val">Java ${lc.languages[0].count}</div>
-          <div class="lc-mini-key">MySQL ${lc.languages[1].count} solved</div>
-        </div>
-      </div>
-
-      <div class="recent-ac">
-        <span class="recent-ac-label">Recent AC:</span>
-        ${lc.recentAC.slice(0, 4).map((name) => `<span class="tag">${name}</span>`).join("")}
       </div>
     `;
 
@@ -507,43 +497,14 @@
           <div class="stat-box-key">Public Repositories</div>
         </div>
         <div class="stat-box">
-          <div class="stat-box-num">${state.githubLive ? gh.followers : gh.contributions}</div>
-          <div class="stat-box-key">${state.githubLive ? "Followers (Live)" : "Contributions (1 yr)"}</div>
+          <div class="stat-box-num">${gh.contributions}</div>
+          <div class="stat-box-key">Contributions (1 yr)</div>
         </div>
       </div>
+      <p class="gh-note">Source code for StockShield, MedChat GenAI, Reddit Sentiment Crawler, VEDUKA, and Safe AI.</p>
       <div class="tag-row" style="margin-bottom:0;">
         ${gh.pinned.map((repo) => `<span class="tag">${repo}</span>`).join("")}
       </div>
-    `;
-
-    const cf = data.codeforces;
-    el("codeforcesCard").innerHTML = `
-      <div class="card-head" style="margin-bottom:${cf.rating !== null ? "1rem" : "0.75rem"};">
-        <div>
-          <h3 class="card-title">Codeforces</h3>
-          <div class="card-kicker">
-            <span>@${cf.handle}</span>
-            ${state.codeforcesLive ? `<span class="live-pip" title="Synced live"></span>` : ""}
-          </div>
-        </div>
-        <a href="${data.profile.codeforces}" target="_blank" rel="noopener noreferrer" class="mini-link">Profile ↗</a>
-      </div>
-      ${
-        cf.rating !== null
-          ? `<div class="stat-pair" style="margin-bottom:0;">
-              <div class="stat-box">
-                <div class="stat-box-num">${cf.rating}</div>
-                <div class="stat-box-key">Rating${cf.rank ? ` · ${cf.rank}` : ""}</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-box-num">${cf.maxRating ?? cf.rating}</div>
-                <div class="stat-box-key">Max Rating</div>
-              </div>
-            </div>`
-          : `<p style="margin:0;font-size:0.88rem;color:var(--ink-muted);">
-              Regular DSA practice focused on algorithms, problem solving, and timed contests in Java and Python.
-            </p>`
-      }
     `;
 
     el("skillsLedger").innerHTML = data.skills
@@ -578,7 +539,6 @@
       const gh = await fetchWithTimeout(`https://api.github.com/users/${data.github.username}`, 4000);
       if (typeof gh.public_repos === "number") {
         data.github.publicRepos = gh.public_repos;
-        data.github.followers = typeof gh.followers === "number" ? gh.followers : data.github.followers;
         state.githubLive = true;
         renderHero(false);
         renderCodingSection();
@@ -614,21 +574,6 @@
       } catch {
         // Try next endpoint, otherwise keep verified snapshot silently
       }
-    }
-
-    // 3. Codeforces official public API (CORS-enabled, no key needed)
-    try {
-      const cf = await fetchWithTimeout(`https://codeforces.com/api/user.info?handles=${encodeURIComponent(data.codeforces.handle)}`, 4200);
-      if (cf.status === "OK" && Array.isArray(cf.result) && cf.result[0]) {
-        const u = cf.result[0];
-        data.codeforces.rating = typeof u.rating === "number" ? u.rating : null;
-        data.codeforces.maxRating = typeof u.maxRating === "number" ? u.maxRating : null;
-        data.codeforces.rank = u.rank ? u.rank.replace(/\b\w/g, (c) => c.toUpperCase()) : null;
-        state.codeforcesLive = true;
-        renderCodingSection();
-      }
-    } catch {
-      // Silently keep clean profile card if offline/rate-limited
     }
   }
 
@@ -834,18 +779,9 @@
       });
     }
 
-    // Subtle magnetic shift on the portrait frame
-    const stage = el("portraitStage");
-    if (stage) {
-      stage.addEventListener("pointermove", (e) => {
-        const rect = stage.getBoundingClientRect();
-        const dx = (e.clientX - (rect.left + rect.width / 2)) / rect.width;
-        const dy = (e.clientY - (rect.top + rect.height / 2)) / rect.height;
-        stage.style.transform = `translate3d(${(dx * 6).toFixed(1)}px, ${(dy * 6).toFixed(1)}px, 0)`;
-      });
-      stage.addEventListener("pointerleave", () => {
-        stage.style.transform = "";
-      });
+    const hover = el("portraitStage");
+    if (hover) {
+      // Kept calm and steady (no distracting magnetic shift)
     }
   }
 

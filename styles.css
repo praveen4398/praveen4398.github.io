@@ -210,18 +210,17 @@ body.has-bg-glow .bg-glow {
   align-items: center;
   gap: 0.5rem;
   padding: 0.44rem 0.85rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-btn);
   border: var(--border-w) solid var(--line-strong);
   background: var(--bg-elev);
   font-size: 0.82rem;
   font-weight: 600;
   white-space: nowrap;
-  transition: transform 180ms var(--ease), border-color 180ms var(--ease), background-color 260ms var(--ease);
+  transition: border-color 180ms var(--ease), background-color 260ms var(--ease);
 }
 
 .mode-toggle:hover {
   border-color: var(--accent);
-  transform: translateY(-1px);
 }
 
 .mode-toggle svg {
@@ -288,10 +287,10 @@ body.has-bg-glow .bg-glow {
 .section-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
-  line-height: 1.08;
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  line-height: 1.15;
   letter-spacing: -0.025em;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .section-subtitle {
@@ -337,65 +336,86 @@ body.has-bg-glow .bg-glow {
 }
 
 .status-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
   flex-shrink: 0;
-  animation: pulseDot 2.8s ease-in-out infinite;
-}
-
-@keyframes pulseDot {
-  0%, 100% { box-shadow: 0 0 0 4px var(--accent-soft); }
-  50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 8%, transparent); }
 }
 
 .hero-title {
-  margin: 0 0 1.15rem;
+  margin: 0 0 0.7rem;
   font-family: var(--font-display);
-  font-size: clamp(2.7rem, 5.4vw, 4.55rem);
-  line-height: 1.03;
-  letter-spacing: -0.03em;
-  font-weight: 600;
+  font-size: clamp(2.45rem, 4.9vw, 3.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 700;
 }
 
 .hero-title .accent-word {
   color: var(--accent);
-  font-style: italic;
+  font-style: normal;
+}
+
+.hero-tagline {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.8vw, 1.38rem);
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.015em;
 }
 
 .hero-bio {
-  margin: 0 0 1.75rem;
-  max-width: 54ch;
-  font-size: clamp(1rem, 1.38vw, 1.12rem);
+  margin: 0 0 1.25rem;
+  max-width: 56ch;
+  font-size: 0.98rem;
   color: var(--ink-muted);
-  line-height: 1.66;
+  line-height: 1.65;
+}
+
+.hero-focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.65rem;
+}
+
+.focus-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: var(--border-w) solid var(--line);
+  background: var(--bg-elev);
+  color: var(--ink-muted);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 2.15rem;
+  gap: 0.7rem;
+  margin-bottom: 2.05rem;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  padding: 0.72rem 1.28rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.9rem;
+  gap: 0.42rem;
+  padding: 0.66rem 1.18rem;
+  border-radius: var(--radius-btn);
+  font-size: 0.88rem;
   font-weight: 600;
   white-space: nowrap;
-  transition: transform 200ms var(--ease), background-color 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease), filter 200ms var(--ease);
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease), filter 180ms var(--ease);
 }
 
 .btn:hover {
-  transform: translateY(-2px);
+  filter: brightness(0.98);
 }
 
 .btn-primary {
@@ -466,7 +486,6 @@ body.has-bg-glow .bg-glow {
   background: var(--bar-easy);
   display: inline-block;
   flex-shrink: 0;
-  animation: pulseDot 2.8s ease-in-out infinite;
 }
 
 .metric-note {
@@ -489,28 +508,24 @@ body.has-bg-glow .bg-glow {
 
 .portrait-offset {
   position: absolute;
-  inset: 18px 18px 0 0;
-  border-radius: 22px;
-  border: 1.5px solid var(--portrait-frame-offset);
-  opacity: 0.45;
+  inset: 14px 14px 0 0;
+  border-radius: 14px;
+  border: 1px solid var(--portrait-frame-offset);
+  opacity: 0.4;
   pointer-events: none;
-  transition: border-color 300ms var(--ease), transform 350ms var(--ease);
-}
-
-.portrait-stage:hover .portrait-offset {
-  transform: translate(-4px, 4px);
+  transition: border-color 300ms var(--ease);
 }
 
 .portrait-frame {
   position: relative;
   aspect-ratio: 3 / 4;
   width: 100%;
-  border-radius: 22px;
+  border-radius: 14px;
   overflow: hidden;
   background: var(--portrait-bg);
   border: var(--border-w) solid var(--line);
-  box-shadow: var(--shadow-soft), 0 0 60px -24px var(--portrait-glow);
-  transition: background 320ms var(--ease), border-color 300ms var(--ease), box-shadow 300ms var(--ease);
+  box-shadow: var(--shadow-soft);
+  transition: background 320ms var(--ease), border-color 300ms var(--ease);
 }
 
 .portrait-frame .portrait-img {
@@ -520,30 +535,26 @@ body.has-bg-glow .bg-glow {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transition: opacity 380ms var(--ease), transform 600ms var(--ease);
-}
-
-.portrait-frame:hover .portrait-img {
-  transform: scale(1.025);
+  transition: opacity 380ms var(--ease);
 }
 
 .portrait-caption {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.58rem 0.85rem;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--bg-elev) 86%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  padding: 0.48rem 0.78rem;
+  border-radius: var(--radius-btn);
+  background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   color: var(--ink);
 }
 
@@ -688,20 +699,19 @@ body.has-bg-glow .bg-glow {
 }
 
 .filter-btn {
-  padding: 0.42rem 0.92rem;
-  border-radius: var(--radius-pill);
+  padding: 0.4rem 0.88rem;
+  border-radius: var(--radius-btn);
   border: var(--border-w) solid var(--line);
   background: var(--bg-elev);
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-muted);
-  transition: all 200ms var(--ease);
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
 }
 
 .filter-btn:hover {
   color: var(--ink);
   border-color: var(--line-strong);
-  transform: translateY(-1px);
 }
 
 .filter-btn.is-active {
@@ -729,54 +739,19 @@ body.has-bg-glow .bg-glow {
   display: flex;
   flex-direction: column;
   width: calc((100% - 2.5rem) / 3);
-  min-height: 300px;
-  padding: 1.45rem;
+  min-height: 292px;
+  padding: 1.4rem;
   border-radius: var(--radius-card);
   border: var(--border-w) solid var(--line);
   background: var(--bg-elev);
-  box-shadow: 0 12px 30px -26px rgba(0, 0, 0, 0.28);
   cursor: pointer;
-  animation: cardIn 380ms var(--ease) backwards;
-  animation-delay: calc(var(--i, 0) * 55ms);
-  transition: border-color 220ms var(--ease), box-shadow 240ms var(--ease), transform 240ms var(--ease), background-color 300ms var(--ease);
-}
-
-/* Soft GPU-composited cursor spotlight inside cards */
-.project-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 220px;
-  height: 220px;
-  margin: -110px 0 0 -110px;
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0;
-  will-change: transform, opacity;
-  transform: translate3d(var(--mx, 180px), var(--my, 150px), 0);
-  background: radial-gradient(circle at center, color-mix(in srgb, var(--accent) 12%, transparent) 0%, transparent 68%);
-  transition: opacity 260ms var(--ease);
-}
-
-.project-card:hover::before {
-  opacity: 1;
-}
-
-@keyframes cardIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  animation: cardIn 320ms var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 40ms);
+  transition: border-color 200ms var(--ease), box-shadow 220ms var(--ease), background-color 300ms var(--ease);
 }
 
 .project-card:hover {
   border-color: var(--accent);
-  transform: translateY(-4px);
   box-shadow: var(--shadow-soft);
 }
 
@@ -1222,6 +1197,18 @@ body.has-bg-glow .bg-glow {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 1.25rem;
   margin-bottom: 1.5rem;
+}
+
+.bento-coding {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: stretch;
+}
+
+.gh-note {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
 }
 
 .card {
