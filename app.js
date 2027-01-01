@@ -320,7 +320,6 @@
     const tabs = [];
     if (shots.length) tabs.push({ id: "shots", label: `Screenshots (${shots.length})` });
     if (project.demoUrl) tabs.push({ id: "demo", label: "Demo Video" });
-    if (project.playbookUrl) tabs.push({ id: "playbook", label: "Playbook" });
 
     if (!tabs.length) {
       modalGallery.hidden = true;
@@ -349,15 +348,6 @@
         <div class="gallery-bar">
           <span>Inline demo video</span>
           <a class="embed-fallback-link" href="${project.demoUrl.replace("/preview", "/view")}" target="_blank" rel="noopener noreferrer">Open in Drive ↗</a>
-        </div>`;
-    } else if (state.activeMediaTab === "playbook" && project.playbookUrl) {
-      bodyHtml = `
-        <div class="embed-frame-wrap is-doc">
-          <iframe src="${project.playbookUrl}" title="${project.title} playbook" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="gallery-bar">
-          <span>Project playbook</span>
-          <a class="embed-fallback-link" href="${project.playbookUrl.replace("/preview", "/view")}" target="_blank" rel="noopener noreferrer">Open in Drive ↗</a>
         </div>`;
     } else if (shots.length) {
       const isMobile = project.mediaLayout === "mobile";
@@ -430,7 +420,7 @@
     if (!p) return;
     state.activeProjectId = p.id;
     state.activeShotIdx = 0;
-    state.activeMediaTab = preferredTab || (p.screenshots?.length ? "shots" : p.demoUrl ? "demo" : "playbook");
+    state.activeMediaTab = preferredTab || (p.screenshots?.length ? "shots" : "demo");
 
     el("modalKicker").textContent = `${p.index} — ${p.categoryLabel} · ${p.period}`;
     el("modalTitle").textContent = p.title;
@@ -448,9 +438,6 @@
     if (p.demoUrl) {
       actions.push(`<button type="button" class="btn btn-primary" id="modalDemoBtn">Play Demo</button>`);
     }
-    if (p.playbookUrl) {
-      actions.push(`<button type="button" class="btn btn-secondary" id="modalPlaybookBtn">View Playbook</button>`);
-    }
     if (p.repoUrl) {
       actions.push(`<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Repo ↗</a>`);
     }
@@ -460,14 +447,6 @@
     if (demoBtn) {
       demoBtn.addEventListener("click", () => {
         state.activeMediaTab = "demo";
-        renderModalGallery(p);
-        modalGallery.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
-    }
-    const playbookBtn = el("modalPlaybookBtn");
-    if (playbookBtn) {
-      playbookBtn.addEventListener("click", () => {
-        state.activeMediaTab = "playbook";
         renderModalGallery(p);
         modalGallery.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });

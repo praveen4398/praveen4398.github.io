@@ -1167,10 +1167,6 @@ body.has-bg-glow .bg-glow {
   border: var(--border-w) solid var(--line);
 }
 
-.embed-frame-wrap.is-doc {
-  aspect-ratio: 4 / 3;
-}
-
 .embed-frame-wrap iframe {
   position: absolute;
   inset: 0;
