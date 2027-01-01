@@ -19,7 +19,7 @@
 
   const savedTheme = localStorage.getItem(STORAGE_THEME);
   const state = {
-    theme: savedTheme === "espresso" ? "espresso" : "botanical",
+    theme: savedTheme === "botanical" ? "botanical" : "espresso",
     filter: "all",
     activeProjectId: null,
     activeShotIdx: 0,
